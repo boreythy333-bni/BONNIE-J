@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BONNIE — Fine Jewelry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #fdfaf4;
+      --gold: #c9a84c;
+      --gold-light: #e4c97e;
+      --gold-dark: #9b7a2f;
+      --brown: #6b4f2a;
+      --text-dark: #2a2018;
+      --text-mid: #7a6a55;
+      --text-light: #b0a090;
+      --border: #e0d5c5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      
+      font-family: 'Raleway', sans-serif;
+      background-color: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      
+    }
+    
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(253, 250, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-logo svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.2;
+    }
+
+    .nav-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-mid);
+      transition: color 0.3s;
+      padding: 4px;
+    }
+
+    .nav-icons button:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(135deg, var(--cream) 0%, #ede5d5 100%);
+      padding-top: 72px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-dark);
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-mid);
+      max-width: 360px;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      color: var(--text-mid);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost::after { content: '→'; transition: transform 0.3s; }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: sepia(8%);
+      transition: transform 8s ease;
+    }
+
+    .hero-image:hover img { transform: scale(1.04); }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 20%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 48px;
+      right: 48px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.5);
+      background: rgba(253,250,244,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* CATEGORIES */
+    .categories {
+      padding: 100px 80px;
+      background: var(--warm-white);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold-dark); }
+
+    .section-link {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.3s;
+    }
+
+    .section-link:hover { gap: 14px; }
+    .section-link::after { content: '→'; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .category-card { cursor: pointer; }
+
+    .category-img {
+      aspect-ratio: 1;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 0.4s;
+      position: relative;
+    }
+
+    .category-card:hover .category-img { background: #ede5d5; }
+
+    .category-img svg {
+      width: 60px; height: 60px;
+      opacity: 0.7;
+      transition: transform 0.4s, opacity 0.4s;
+    }
+
+    .category-card:hover .category-img svg { transform: scale(1.1); opacity: 1; }
+
+    .shine {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .category-card:hover .shine { transform: translateX(100%); }
+
+    .category-name {
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+    }
+
+    .category-desc {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* FEATURED */
+    .featured {
+      padding: 80px;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .featured-tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .featured-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .featured-title em { font-style: italic; color: var(--gold-dark); }
+
+    .featured-body {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--text-mid);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .featured-details {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .detail-val {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      margin-top: 4px;
+    }
+
+    .featured-image-wrap {
+      position: relative;
+    }
+
+    .featured-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border: 1px solid rgba(201,168,76,0.25);
+      pointer-events: none;
+    }
+
+    .featured-image-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      filter: sepia(10%) brightness(1.02);
+    }
+
+    .featured-image-tag {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: rgba(253,250,244,0.9);
+      backdrop-filter: blur(8px);
+      padding: 14px 20px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .featured-image-tag p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+    }
+
+    .featured-image-tag span {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* BOTTOM */
+    .bottom-section {
+      padding: 80px;
+      background: var(--warm-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .newsletter-box {
+      padding: 48px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .newsletter-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-box p {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border: none;
+      background: var(--warm-white);
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder { color: var(--text-light); }
+
+    .newsletter-form button {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .newsletter-form button:hover { background: var(--gold-dark); }
+
+    .app-box {
+      padding: 48px;
+      background: var(--text-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-box::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+    }
+
+    .app-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--warm-white);
+      margin-bottom: 8px;
+    }
+
+    .app-box p {
+      font-size: 13px;
+      color: rgba(253,250,244,0.55);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .app-buttons { display: flex; flex-direction: column; gap: 12px; }
+
+    .app-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+      text-align: left;
+    }
+
+    .app-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+    .app-btn svg { width: 22px; height: 22px; fill: var(--gold-light); flex-shrink: 0; }
+
+    .app-btn-text { display: flex; flex-direction: column; }
+
+    .app-btn-text small {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(253,250,244,0.45);
+    }
+
+    .app-btn-text span {
+      font-size: 14px;
+      color: var(--warm-white);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 80px;
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-contact p { font-size: 13px; color: var(--text-mid); margin-bottom: 4px; }
+    .footer-contact a { font-size: 12px; color: var(--gold); text-decoration: none; }
+
+    .footer-social { display: flex; gap: 20px; }
+
+    .footer-social a {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 13px;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.07); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag    { animation: fadeUp 0.8s ease 0.1s both; }
+    .hero-title  { animation: fadeUp 0.8s ease 0.25s both; }
+    .hero-desc   { animation: fadeUp 0.8s ease 0.4s both; }
+    .hero-actions{ animation: fadeUp 0.8s ease 0.55s both; }
+    .hero-stats  { animation: fadeUp 0.8s ease 0.7s both; }
+    .hero-image  { animation: fadeUp 1s ease 0.3s both; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-content { padding: 60px 32px; }
+      .hero-image { height: 400px; }
+      .categories { padding: 60px 24px; }
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .featured { grid-template-columns: 1fr; padding: 60px 24px; }
+      .bottom-section { grid-template-columns: 1fr; padding: 60px 24px; }
+      footer { padding: 32px 24px; flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+     <li><a href="about.html">About Us</a></li>
+  </ul>
+
+  <div class="nav-logo">
+    <svg viewBox="0 0 40 40">
+      <polygon points="20,4 36,14 36,26 20,36 4,26 4,14"/>
+      <line x1="20" y1="4" x2="20" y2="36"/>
+      <line x1="4" y1="14" x2="36" y2="26"/>
+      <line x1="4" y1="26" x2="36" y2="14"/>
+    </svg>
+    <span>BONNIE</span>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:24px;">
+    <ul class="nav-links">
+     <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+        </svg>
+      </button>
+      <button>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">New Collection 2026</div>
+    <h1 class="hero-title">Elegant<br><em>Jewelry</em></h1>
+    <p class="hero-desc">Handcrafted with rare gemstones and 18k gold. Each piece tells a story of timeless beauty and refined artisanship.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Shop Now</a>
+      <a href="#" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">18k</span>
+        <span class="stat-label">Gold Only</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">340+</span>
+        <span class="stat-label">Designs</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">15yr</span>
+        <span class="stat-label">Heritage</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://i.pinimg.com/736x/ed/ad/2d/edad2d1e32beea4598ebba0f8be4052b.jpg" alt="Model wearing jewelry"/>
+    <div class="hero-image-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">Fine<br>Jewelry<br>✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-header">
+    <h2 class="section-title">Shop by<br><em>Category</em></h2>
+    <a href="#" class="section-link">View All</a>
+  </div>
+  <div class="categories-grid">
+<!-- Bracelets -->
+    <div class="category-card">
+      <div class="category-img">
+        <div class="shine"></div>
+        <img style="width: 200px;" src="https://i.pinimg.com/736x/1c/d4/cb/1cd4cb4ca8a3dce25e25f6a420b2acad.jpg"
+         <svg viewBox="0 0 80 80" fill="none" stroke="#c9a84c" stroke-width="1.5">
+          <circle cx="40" cy="40" r="28"/>
+          <circle cx="40" cy="40" r="22"/>
+          <circle cx="40" cy="12" r="3" fill="#c9a84c"/>
+          <circle cx="40" cy="68" r="3" fill="#c9a84c"/>
+          <circle cx="12" cy="40" r="3" fill="#c9a84c"/>
+          <circle cx="68" cy="40" r="3" fill="#c9a84c"/>
+        </svg> 
+      </div>
+      <div class="category-name">Bracelets</div>
+      <div class="category-desc">Soft glow. Golden touch</div>
+    </div>
+<!-- RINGS -->
+    <div class="category-card">
+      <div class="category-img">
+        <div class="shine"></div>
+         <img style="width: 200px;" src="https://i.pinimg.com/736x/27/7e/44/277e44f6200b76791cc4224ff3dc02cf.jpg"
+        <svg viewBox="0 0 80 80" fill="none" stroke="#c9a84c" stroke-width="1.5">
+          <circle cx="40" cy="44" r="20"/>
+          <circle cx="40" cy="44" r="14"/>
+          <polygon points="40,10 48,24 62,24 51,33 55,47 40,38 25,47 29,33 18,24 32,24"/>
+        </svg>  
+      </div>
+      <div class="category-name">Rings</div>
+      <div class="category-desc">Delicate sparkle, timeless charm</div>
+    </div>
+<!-- neckclaces -->
+    <div class="category-card">
+      <div class="category-img">
+        <div class="shine"></div>
+        <img style="width: 200px;"  src="https://i.pinimg.com/736x/d1/a1/18/d1a11845aadc81ef7d6c9cbaef6332a0.jpg" alt="necklaces">
+        <!-- <svg viewBox="0 0 80 80" fill="none" stroke="#c9a84c" stroke-width="1.5">
+          <path d="M20,20 Q40,10 60,20"/>
+          <line x1="20" y1="20" x2="22" y2="52"/>
+          <line x1="60" y1="20" x2="58" y2="52"/>
+          <path d="M22,52 Q40,58 58,52"/>
+          <polygon points="40,58 45,68 35,68" fill="#c9a84c" stroke="none"/>
+        </svg> -->
+      </div>
+      <div class="category-name">Necklaces</div>
+      <div class="category-desc">Simple, elegant, and made to shine </div>
+    </div>
+<!-- EARRINGS -->
+    <div class="category-card">
+      <div class="category-img">
+        <div class="shine"></div>
+        <img style="width: 150px" src="https://i.pinimg.com/1200x/b0/60/64/b060644772a4145f02f778ab3aeb9266.jpg"
+        <svg viewBox="0 0 80 80" fill="none" stroke="#c9a84c" stroke-width="1.5">
+          <circle cx="28" cy="22" r="5"/>
+          <line x1="28" y1="27" x2="28" y2="40"/>
+          <ellipse cx="28" cy="52" rx="7" ry="12"/>
+          <circle cx="52" cy="22" r="5"/>
+          <line x1="52" y1="27" x2="52" y2="40"/>
+          <ellipse cx="52" cy="52" rx="7" ry="12"/>
+        </svg>
+      </div>
+      <div class="category-name">Earrings</div>
+      <div class="category-desc">Soft gold. Delicate petals. A touch of light for every moment</div>
+    </div>
+<!-- Pendants -->
+    <div class="category-card">
+      <div class="category-img">
+        <div class="shine"></div>
+        <img style="width: 200px" src="https://i.pinimg.com/736x/76/b6/03/76b603516f54e45f8499fce19321ceed.jpg">
+        <!-- <svg viewBox="0 0 80 80" fill="none" stroke="#c9a84c" stroke-width="1.5">
+          <path d="M30,16 Q40,12 50,16"/>
+          <line x1="40" y1="16" x2="40" y2="28"/>
+          <path d="M40,28 L52,44 L40,66 L28,44 Z"/>
+          <path d="M34,40 L40,50 L46,40 L40,32 Z" fill="rgba(201,168,76,0.2)"/>
+        </svg> -->
+      </div>
+      <div class="category-name">Pendants</div>
+      <div class="category-desc">Timeless charm. A piece that speaks without a word</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div class="featured-text">
+    <div class="featured-tag">Featured Piece</div>
+    <h2 class="featured-title">The <em>Celeste</em><br>Diamond Ring</h2>
+    <p class="featured-body">A single 1.2ct oval diamond, ethically sourced and set in brushed 18k yellow gold. Designed to be worn every day, treasured for a lifetime.</p>
+    <div class="featured-details">
+      <div>
+        <span class="detail-label">Material</span>
+        <span class="detail-val">18k Gold</span>
+      </div>
+      <div>
+        <span class="detail-label">Stone</span>
+        <span class="detail-val">1.2ct Diamond</span>
+      </div>
+      <div>
+        <span class="detail-label">Origin</span>
+        <span class="detail-val">Ethical</span>
+      </div>
+    </div>
+    <a href="#" class="btn-primary">View Details</a>
+  </div>
+
+  <div class="featured-image-wrap">
+    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&q=80" alt="Celeste Diamond Ring"/>
+    <div class="featured-image-tag">
+      <span>Starting from</span>
+      <p>$2,450</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER + APP -->
+<div class="bottom-section">
+  <div class="newsletter-box">
+    <h3>Stay Informed</h3>
+    <p>Subscribe to receive early access to new collections, exclusive offers, and styling inspiration.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email"/>
+      <button>Subscribe</button>
+    </div>
+  </div>
+  
+<!-- FOOTER -->
+<footer>
+  <div class="footer-contact">
+    <p>1253 Sample St, San Francisco, CA 94101</p>
+    <a href="tel:+885882672597">+885 882 672 597</a>
+  </div>
+
+  <div class="nav-logo">
+    <svg viewBox="0 0 40 40" width="24" height="24">
+      <polygon points="20,4 36,14 36,26 20,36 4,26 4,14" stroke="#c9a84c" stroke-width="1.2" fill="none"/>
+    </svg>
+    <span>BONNIE</span>
+  </div>
+
+  <div class="footer-social">
+    <a href="#">f</a>
+    <a href="#">𝕏</a>
+    <a href="#">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
